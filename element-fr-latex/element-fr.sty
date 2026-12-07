@@ -1,0 +1,158 @@
+% element-fr.sty — mise en page inspirée d'ELEMENT Free Edition (Gildor Games)
+% Traduction française non officielle. Compiler avec LuaLaTeX.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{element-fr}[2026/12/05 Mise en page ELEMENT VF]
+
+% ---------------------------------------------------------------- Page
+\RequirePackage[letterpaper,top=0.55in,bottom=0.6in,left=0.5in,right=0.5in,
+  headheight=0pt,headsep=0pt,footskip=0.3in]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{french}
+\RequirePackage{amssymb}
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\RequirePackage{multicol}
+\RequirePackage{tabularx,array,booktabs}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{eso-pic}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{ragged2e}
+
+% ---------------------------------------------------------------- Polices
+% On essaie, dans l'ordre : Libre Franklin (proche de Franklin Gothic, police
+% des titres de l'original), Fira Sans, puis TeX Gyre Heros (fournie avec TeX Live).
+\IfFontExistsTF{Libre Franklin}{%
+  \setmainfont{Libre Franklin}[Scale=0.86]
+  \newfontfamily\eltitlefont{Libre Franklin Black}[Scale=0.92]
+  \newfontfamily\elheadfont{Libre Franklin}[UprightFont=*-Bold,Scale=0.92]
+}{%
+\IfFontExistsTF{Fira Sans}{%
+  \setmainfont{Fira Sans}[Scale=0.86]
+  \newfontfamily\eltitlefont{Fira Sans Black}
+  \newfontfamily\elheadfont{Fira Sans SemiBold}
+}{%
+  \setmainfont{TeX Gyre Heros}[Scale=0.92]
+  \newfontfamily\eltitlefont{TeX Gyre Heros Cn}[UprightFont=*-Bold]
+  \newfontfamily\elheadfont{TeX Gyre Heros}[UprightFont=*-Bold]
+}}
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{elbleu}{HTML}{164878}
+\definecolor{elrouille}{HTML}{8A3510}
+\definecolor{elbrun}{HTML}{684412}
+\definecolor{elgris}{HTML}{3A3A3A}
+\colorlet{accent}{elbleu}
+\colorlet{elfond}{accent!8}
+
+% ---------------------------------------------------------------- Texte
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\setlength{\columnsep}{0.28in}
+\linespread{0.98}
+\setlist{nosep,leftmargin=1.2em,itemsep=0.15em}
+\setlist[itemize]{label=\textcolor{accent}{\textbullet}}
+\setlist[itemize,2]{label=\textcolor{accent}{–}}
+\setlist[enumerate]{label=\textcolor{accent}{\textbf{\arabic*.}}}
+\RaggedRight
+\setlength{\RaggedRightParindent}{0pt}
+
+% mot-clé en gras de la couleur de section, comme dans l'original
+\newcommand{\mot}[1]{\textbf{\textcolor{accent}{#1}}}
+% exemple en italique, « Exemple : » en gras couleur
+\newcommand{\exemple}[1]{\textit{\textbf{\textcolor{accent}{Exemple :}} #1}}
+\newcommand{\ELEMENT}{\textsc{Element}}
+\newcommand{\ELEMENTAL}{\textsc{Elemental}}
+
+% ---------------------------------------------------------------- Images
+% \elimage[largeur]{nom} : cherche images/nom.(png|jpg).
+% Si l'image est absente, un cadre gris porte son nom : on voit où la mettre.
+\graphicspath{{images/}}
+\newcommand{\elimage}[2][\linewidth]{%
+  \IfFileExists{images/#2.png}{\includegraphics[width=#1]{#2.png}}{%
+  \IfFileExists{images/#2.jpg}{\includegraphics[width=#1]{#2.jpg}}{%
+    \tikz\node[draw=gray,dashed,text=gray,minimum width=#1,minimum height=0.5*#1,
+      inner sep=0pt,font=\footnotesize\ttfamily]{images/#2};}}}
+% image en pleine page (couverture, 4e de couverture)
+\newcommand{\elpleinepage}[1]{%
+  \AddToShipoutPictureBG*{\IfFileExists{images/#1.jpg}{%
+    \put(0,0){\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{#1.jpg}}}{%
+    \put(0,0){\color{black!80}\rule{\paperwidth}{\paperheight}}}}}
+% variante simple pour les petites icônes
+\newcommand{\elicone}[2][1.1em]{%
+  \IfFileExists{images/#2.png}{\raisebox{-0.15em}{\includegraphics[height=#1]{#2.png}}}{%
+    \tikz[baseline=-0.25em]\fill[accent](0,0)rectangle(#1,#1);}}
+
+% ---------------------------------------------------------------- Roue dentée
+\newcommand{\engrenage}{%
+  \begin{tikzpicture}[baseline=-0.1em,x=0.42em,y=0.42em]
+    \fill[accent] (0,0) circle (1);
+    \foreach \a in {0,45,...,315}{\fill[accent,rotate=\a] (-0.28,0.8) rectangle (0.28,1.35);}
+    \fill[white] (0,0) circle (0.42);
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------- Titres
+% Titre de page : grand, majuscules, couleur de section, filet dessous.
+\newcommand{\eltitre}[1]{%
+  {\eltitlefont\fontsize{23}{26}\selectfont\textcolor{accent}{\MakeUppercase{#1}}}}
+% Petites notes en italique encadrées en haut à droite (ex. « Ce jeu ne nécessite que des d6 »)
+\newcommand{\elnote}[1]{%
+  \tcbox[on line,colback=white,colframe=accent,boxrule=0.6pt,arc=0pt,
+    left=3pt,right=3pt,top=1pt,bottom=1pt]{%
+    \parbox{1.15in}{\centering\footnotesize\itshape\textcolor{accent}{#1}}}}
+
+% \elpage{couleur}{Titre}{notes à droite}
+\newcommand{\elpage}[3]{%
+  \clearpage
+  \colorlet{accent}{#1}\colorlet{elfond}{#1!9}%
+  \noindent\begin{minipage}[b]{0.74\linewidth}\eltitre{#2}\end{minipage}%
+  \hfill\begin{minipage}[b]{0.25\linewidth}\raggedleft #3\end{minipage}\par
+  \vspace{-0.2em}{\color{accent}\rule{\linewidth}{1.2pt}}\par\vspace{0.2em}}
+
+% Intertitres (dans les colonnes)
+\titleformat{\section}{\elheadfont\large\color{accent}}{}{0pt}{\engrenage\hspace{0.4em}\MakeUppercase}
+\titlespacing*{\section}{0pt}{0.7em}{0.25em}
+\titleformat{\subsection}{\elheadfont\normalsize\color{accent}}{}{0pt}{\MakeUppercase}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.15em}
+\setcounter{secnumdepth}{0}
+
+% ---------------------------------------------------------------- Encadrés
+\newtcolorbox{elencadre}[1][]{enhanced,colback=elfond,colframe=accent,boxrule=0.8pt,
+  arc=1pt,left=5pt,right=5pt,top=4pt,bottom=4pt,fonttitle=\elheadfont,
+  coltitle=white,colbacktitle=accent,#1}
+
+% ---------------------------------------------------------------- Tableaux
+% En-tête en couleur pleine, lignes alternées claires.
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{W}{>{\RaggedRight\arraybackslash}p{2.2in}}% 1re colonne des véhicules
+\newcolumntype{Q}{>{\RaggedRight\arraybackslash}p{0.95in}}% 1re colonne des conversions
+\newcommand{\eltete}{\rowcolor{accent}}
+\newcommand{\tete}[1]{\textcolor{white}{\textbf{#1}}}
+\newenvironment{eltableau}[2][\linewidth]{%
+  \par\small\renewcommand{\arraystretch}{1.18}%
+  \rowcolors{2}{elfond}{white}%
+  \tabularx{#1}{#2}}{\endtabularx\par}
+
+% ---------------------------------------------------------------- Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\elheadfont\large\textcolor{accent}{\thepage}}
+\fancyfoot[L]{\scriptsize\color{gray}Traduction française non officielle — CC BY 4.0}
+\fancypagestyle{vide}{\fancyhf{}}
+
+% ---------------------------------------------------------------- Feuille de perso
+\newcommand{\caseacocher}{\tikz[x=1em,y=1em,baseline=-0.25em]\draw[accent,line width=0.8pt](0,-0.45)rectangle(1.1,0.65);}
+\newcommand{\coche}{\tikz[x=1em,y=1em,baseline=-0.25em]{\draw[accent,line width=0.8pt](0,-0.45)rectangle(1.1,0.65);
+  \draw[accent,line width=1.4pt](0.2,0.05)--(0.45,-0.25)--(0.95,0.5);}}
+% une spécialité de la feuille : case à cocher + texte en retrait
+\newcommand{\specialite}[2]{\par\noindent\makebox[1.7em][l]{\caseacocher}%
+  \parbox[t]{\dimexpr\linewidth-1.7em}{\textbf{\textcolor{accent}{#1} :} \textit{#2}}\par}
+
+\endinput

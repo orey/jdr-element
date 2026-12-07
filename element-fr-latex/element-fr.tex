@@ -1,0 +1,827 @@
+% ELEMENT — Édition gratuite — traduction française non officielle
+% Original : ELEMENT Free Edition v1.3, © 2025 Gildor Games, licence CC BY 4.0.
+% Compilation : lualatex element-fr.tex (deux passes, pour les renvois de page).
+% Les illustrations ne sont pas fournies : lancez ./extraire-images.sh sur votre PDF
+% original pour les placer dans images/. Sans elles, un cadre pointillé marque leur place.
+\documentclass[10pt]{article}
+\usepackage{element-fr}
+
+\begin{document}
+
+%======================================================================== COUVERTURE
+\thispagestyle{vide}
+\elpleinepage{couverture}
+\begin{tikzpicture}[remember picture,overlay]
+  \node at ($(current page.center)+(0,0.6in)$) {\elimage[5.6in]{logo}};
+  \fill[black,opacity=0.75] ($(current page.south west)+(0,0.55in)$) rectangle ($(current page.south east)+(0,1.35in)$);
+  \node[text=white,font=\eltitlefont\fontsize{26}{28}\selectfont] at ($(current page.south)+(0,1.02in)$) {ÉDITION GRATUITE};
+  \node[text=white,font=\large\itshape] at ($(current page.south)+(0,0.73in)$) {Traduction française non officielle};
+\end{tikzpicture}
+\null
+\clearpage
+
+%======================================================================== INTRODUCTION
+\elpage{elbleu}{Introduction}{\elimage[1.6in]{logo}}
+\label{p:intro}
+\begin{multicols}{2}
+\mot{\ELEMENT} est un jeu de rôle ultra-rapide, ultra-léger et ultra-souple, fondé sur le moteur de jeu d'\textit{\ELEMENTAL} et pensé pour les nouveaux joueurs, les one-shots et les campagnes courtes.
+
+\section{Simple}
+\ELEMENT{} remplace les compétences d'\ELEMENTAL{} par des descriptions libres des personnages, appelées « \mot{profils} ». Les joueurs rédigent ces profils dans un langage courant et naturel : il n'y a pratiquement aucune règle à retenir. Pour créer un personnage, il suffit de déterminer quatre caractéristiques à l'aide d'un système de points très simple, puis de décrire le personnage avec vos propres mots !
+
+\section{Universel (mais pas générique !)}
+Comme les règles sont très simples, il est facile d'adapter \ELEMENT{} à ce que vous jouez. Le système de base tient en quelques pages et se suffit à lui-même. Mais il est aussi très modulaire et conçu pour accueillir des « modules » de règles par-dessus le système de base. Avec quelques options bien choisies, \ELEMENT{} peut être finement réglé pour ce que vous faites jouer, qu'il s'agisse d'un genre (fantasy, horreur cosmique, super-héros, etc.) ou même d'une aventure précise. Nous tirons parti de cette souplesse en traitant ces règles comme un document vivant, qui continuera de s'enrichir et d'évoluer à mesure que nous utiliserons le système dans diverses aventures et divers univers.
+
+\section{Cinématique}
+Le jeu reprend les mécaniques de dés d'\ELEMENTAL{} : \ELEMENT{} hérite donc de tous les aspects cinématiques de son système parent. L'expérience nous a montré que les joueurs adorent les dés qui explosent et les degrés de réussite d'\ELEMENTAL{} (critiques, résultats mitigés, etc.), car ils produisent des résultats intéressants et ajoutent de la tension dramatique.
+
+Avec un simple système de réussite/échec, joueurs et MJ ont vite fait de réduire la partie à un exercice de lancer de dés. \ELEMENT{} incite chacun à rester concentré sur ce qui se passe dans la fiction et oriente la partie vers des événements palpitants et des rebondissements inattendus.
+
+\section{Magique}
+De même qu'il se passe de compétences, \ELEMENT{} se passe aussi de sorts prédéfinis. Le jeu propose un système de magie ouvert qui permet aux joueurs de créer leurs propres effets de sort sur le moment. Mais plus l'effet recherché est puissant, plus le sort est difficile à lancer et plus le risque d'échec est grand. Le jeu fournit des conseils utiles et précis pour aider le MJ à gérer cela.
+
+\section{Ouvert}
+Gildor Games a publié le cœur du système (ce document) sous licence Creative Commons : chacun est libre de citer et d'utiliser les règles de base d'\ELEMENT{} dans ses propres productions, voire de créer un jeu entièrement nouveau sur le moteur d'\ELEMENT{}, tant que la licence est respectée.
+
+\section{Souple}
+Les personnages sont définis par des \mot{profils} ouverts rédigés par les joueurs, plutôt que par une liste de compétences ou des classes rigides. Le nombre de concepts de personnages possibles est donc littéralement infini, et le profil peut décrire non seulement ce que sait faire le personnage, mais aussi ce qui le motive.
+
+Si la plupart des joueurs aiment créer des personnages intéressants grâce à la liberté qu'offre le système, certains pourraient être tentés de donner à leur personnage un profil trop générique (par exemple « Je suis un espion ») dans le seul but d'obtenir un bonus à chaque jet.
+
+Nous en appelons aux joueurs de jouer dans l'esprit des règles. Le MJ et les joueurs doivent, en effet, construire une vision claire et partagée de ce en quoi les personnages sont doués ou non, en se établissant un environnement de confiance et en collaborant ensemble à la création de l'histoire.
+
+\section{Pratique}
+Chaque section de l'original a sa propre couleur et tient sur une page : vous pouvez imprimer une section sur une seule feuille, ou la feuille de personnage au recto et les règles de base, qui contiennent toutes les règles destinées aux joueurs, au verso.
+
+\begin{center}
+\elimage[0.47\linewidth]{double-page}\hfill\elimage[0.47\linewidth]{une-feuille}
+\end{center}
+
+\section{Focalisé}
+Aucun jeu n'est parfait dans toutes les dimensions. \ELEMENT{} convient surtout aux campagnes courtes, c'est-à-dire aux aventures qui durent d'une à cinq ou six séances. C'est pourquoi les personnages d'\ELEMENT{} sont créés généralement complètement formés, même si un système de progression simple est également proposé.
+
+Pour les campagnes longues, Gildor Games recommande le cousin plus étoffé d'\ELEMENT{} : \ELEMENTAL{}. Ce jeu de rôles donne aux joueurs davantage d'outils mécaniques pour personnaliser leurs personnages et les faire progresser.
+
+Avec le soutien de la communauté des joueurs, Gildor Games compte continuer à développer \ELEMENT{} et \ELEMENTAL{}.
+\end{multicols}
+
+%======================================================================== AUTEURS ET SOMMAIRE
+\elpage{elbleu}{Auteurs et sommaire}{\elimage[1.6in]{logo}}
+\begin{multicols}{2}
+\section{Système de base}
+\begin{eltableau}{Lr}
+\eltete \tete{Section} & \tete{Page}\\
+Feuille de personnage & \pageref{p:feuille}\\
+Les règles de base & \pageref{p:regles}\\
+Règles pour le meneur de jeu & \pageref{p:mj}\\
+Magie et pouvoirs & \pageref{p:magie}\\
+Armures et armes & \pageref{p:armes}\\
+Véhicules & \pageref{p:vehicules}\\
+Monstres & \pageref{p:monstres}\\
+Attributs de créature & \pageref{p:attributs}\\
+Exemple de personnage & \pageref{p:exemple}\\
+Conversions depuis d'autres systèmes & \pageref{p:conversions}\\
+Note du traducteur et lexique & \pageref{p:note}\\
+\end{eltableau}
+
+\vspace{0.6em}
+\textit{\ELEMENT{} – Living Edition} (en anglais) ajoute des règles optionnelles pour adapter \ELEMENT{} à des genres précis : fantasy, horreur, science-fiction et super-héros. Vous la trouverez sur DriveThruRPG.
+
+Une version électronique de la feuille de personnage (en anglais) est disponible sur \href{https://www.gildorgames.com/digital-toolset/g/ELE}{gildorgames.com/digital-toolset/g/ELE}.
+
+\columnbreak
+\begin{center}
+\elimage[1.5in]{gildor}
+
+\textit{\ELEMENT{} – Édition gratuite}, version 1.3
+
+Texte et conception : Gildor Games\\
+Illustration de couverture : Joakim Olofsson\\
+Illustrations intérieures : Joyce Maureira, Joakim Olofsson
+
+\vspace{0.5em}
+\textbf{Bluesky :} \href{https://bsky.app/profile/GildorGames.bsky.social}{GildorGames.bsky.social}\\
+\textbf{Discord :} \href{https://discord.gg/WzcTy4nCNK}{discord.gg/WzcTy4nCNK}
+\end{center}
+
+Si vous parlez anglais, rendez-vous sur \href{https://www.gildorgames.com}{www.gildorgames.com} pour en savoir plus sur \ELEMENT{} et \ELEMENTAL{}, télécharger des ressources gratuites et découvrir toute la gamme de scénarios, suppléments, outils numériques et plus encore.
+\end{multicols}
+
+\vfill
+\label{p:d66}
+\begin{tcolorbox}[enhanced,colback=black,colframe=black,coltext=white,arc=0pt,boxrule=0pt,
+  left=0.25in,right=3.4in,top=0.2in,bottom=0.2in,
+  underlay={\begin{tcbclipinterior}\node[anchor=east,inner sep=0pt] at (frame.east)
+     {\IfFileExists{images/d66-fond.jpg}{\includegraphics[width=3.3in]{d66-fond.jpg}}{}};\end{tcbclipinterior}}]
+{\elheadfont\large COMMENT LANCER UN d66}\par\smallskip
+Certaines tables de ce livre utilisent un « d66 ». Pour le lancer, rien de plus simple : lancez 2d6 comme des dés de pourcentage, l'un donnant les dizaines et l'autre les unités. Vous obtenez 36 résultats, de 11 à 66, tous équiprobables.
+
+Une autre façon d'utiliser le d66 est le lancer deux dés de la même couleur, de choisir le plus petit pour les dizaines et le plus grand pour les unités. Il s'agit de fait de compter 2 et 6, ou 6 et 2 comme 26. Cette technique permet de générer 18 résultats avec seulement 2d6, ce qui peut avoir son utilité.
+\end{tcolorbox}
+
+\vfill
+{\centering\footnotesize © 2025 Gildor Games. Tous droits réservés, sauf mention contraire ci-dessous.\\
+Ce document est placé sous licence Creative Commons Attribution 4.0 International (CC BY 4.0).\\
+Pour consulter cette licence, rendez-vous sur \href{https://creativecommons.org/licenses/by/4.0/}{creativecommons.org/licenses/by/4.0}.\par}
+
+%======================================================================== FEUILLE DE PERSONNAGE
+\clearpage
+\colorlet{accent}{elbleu}\colorlet{elfond}{elbleu!9}
+\label{p:feuille}
+\newcommand{\carac}[5]{% y, icône, nom, description, score dérivé
+  \node[anchor=west] at (0,#1) {\elicone[0.28in]{#2}};
+  \node[anchor=south west,inner sep=0,font=\elheadfont\Large,text=accent] at (0.36,#1-0.02) {#3};
+  \node[anchor=north west,inner sep=0,font=\footnotesize\itshape,text=accent] at (0.02,#1-0.17) {#4};
+  \draw[accent,line width=0.8pt] (2.35,#1-0.12) -- (2.85,#1-0.12);
+  \node[anchor=east,font=\elheadfont,text=accent] at (3.55,#1) {#5};
+  \draw[accent,line width=1pt] (3.65,#1-0.27) rectangle (5.2,#1+0.27);
+  \draw[accent,line width=0.6pt] (4.15,#1-0.27) -- (4.15,#1+0.27);}
+\noindent\begin{tikzpicture}[x=1in,y=1in,line width=0.8pt]
+  \useasboundingbox (0,0.2) rectangle (7.5,-9.5);
+  % en-tête
+  \node[anchor=north west,inner sep=0] at (0,0.15) {\elimage[1.35in]{logo}};
+  \node[anchor=west,font=\elheadfont\large,text=accent] at (1.55,-0.12) {Nom :};
+  \draw[accent] (2.2,-0.25) -- (7.5,-0.25);
+  \node[anchor=east,font=\footnotesize,text=accent] at (7.5,-0.05) {www.gildorgames.com};
+  \node[font=\footnotesize\itshape,text=accent] at (3.9,-0.55) {max};
+  \node[font=\footnotesize\itshape,text=accent] at (4.68,-0.55) {actuel};
+  % caractéristiques
+  \carac{-0.95}{icone-agilite}{AGILITÉ}{dextérité, vitesse, réflexes}{Mouvement}
+  \carac{-1.6}{icone-force}{FORCE}{vigueur, constitution, puissance}{Points de vie}
+  \carac{-2.25}{icone-esprit}{ESPRIT}{connaissances, intuition, sens}{Initiative}
+  \carac{-2.9}{icone-volonte}{VOLONTÉ}{détermination, charisme, chance}{Pouvoir}
+  % expérience et efforts
+  \node[font=\elheadfont\large,text=accent] at (6.05,-0.72) {EXPÉRIENCE (PX)};
+  \draw[accent] (5.45,-0.85) rectangle (6.65,-1.95); \draw[accent] (6.05,-0.85) -- (6.05,-1.95);
+  \draw[accent] (5.45,-1.15) -- (6.65,-1.15);
+  \node[font=\elheadfont\small,text=accent] at (5.75,-1.0) {Dépensés};
+  \node[font=\elheadfont\small,text=accent] at (6.35,-1.0) {Réserve};
+  \node[font=\elheadfont\large,text=accent] at (7.1,-0.72) {EFFORTS};
+  \draw[accent] (6.75,-0.85) rectangle (7.5,-1.95); \draw[accent] (6.75,-1.15) -- (7.5,-1.15);
+  \node[font=\elheadfont\small,text=accent] at (7.125,-1.0) {Utilisés};
+  % possessions
+  \node[font=\elheadfont\large,text=accent] at (6.475,-2.3) {POSSESSIONS};
+  \draw[accent] (5.45,-2.45) rectangle (7.5,-6.6);
+  \foreach \y in {-2.75,-3.05,...,-6.45} \draw[accent!25,line width=0.4pt] (5.5,\y) -- (7.45,\y);
+  % autres notes
+  \node[font=\elheadfont\large,text=accent] at (6.475,-6.9) {AUTRES NOTES};
+  \draw[accent] (5.45,-7.05) rectangle (7.5,-9.45);
+  % profil
+  \node[font=\elheadfont\large,text=accent] at (2.6,-3.5) {PROFIL};
+  \node[text width=5in,align=center,font=\footnotesize\itshape,text=accent] at (2.6,-3.8)
+    {Décrivez le personnage, en précisant son \underline{A}scendance, son \underline{B}agage, sa \underline{C}arrière, son \underline{D}essein et/ou son \underline{E}xpérience (ABCDE).};
+  \draw[accent] (0,-4.05) rectangle (5.2,-6.35);
+  % spécialités
+  \node[anchor=west,font=\elheadfont\large,text=accent] at (0.1,-6.6) {SPÉCIALITÉS};
+  \node[anchor=east,font=\footnotesize\itshape,text=accent] at (5.1,-6.6) {Cochez celles qui s'appliquent};
+  \draw[accent] (0,-6.75) rectangle (5.2,-9.45);
+  \node[anchor=north west,text width=4.95in,font=\small,inner sep=0] at (0.12,-6.9) {%
+    \setlength{\parskip}{0.5em}\RaggedRight
+    \specialite{COMBAT RAPPROCHÉ (MÊLÉE) (6 PX)}{vous gagnez ARM 2 grâce à une armure ou à votre carrure. Pendant un round, vous pouvez choisir une des trois options suivantes : 1) ajouter le bonus de profil (+2) aux jets d'attaque ; 2) ajouter le bonus de profil (+2) aux jets de dommages en combat rapproché ; 3) si vous utilisez une arme capable de bloquer ou de parer les attaques, ajouter le bonus de profil aux jets de défense. Choisissez avant de lancer les dés.}
+    \specialite{COMBAT À DISTANCE (6 PX)}{pendant un round, vous pouvez choisir une des deux options suivantes : 1) ajouter le bonus de profil (+2) aux jets d'attaque et de dommages avec des armes à distance ; 2) si vous utilisez une arme capable de tirer en rafale, faire deux attaques au lieu d'une. Choisissez avant de lancer les dés.}
+    \specialite{APPRENTI MAGE (6 PX)}{vous pouvez utiliser des sorts ou des pouvoirs, si l'univers de jeu en propose.}
+    \specialite{MAÎTRE MAGE (6 PX)}{vous pouvez ajouter le bonus de profil (+2) aux jets d'incantation. Nécessite la spécialité Apprenti mage.}};
+\end{tikzpicture}
+
+%======================================================================== RÈGLES DE BASE
+\elpage{elbleu}{Les règles de base}{\elnote{Ce jeu ne nécessite que des d6}\ \elnote{Exemples page~\pageref{p:exemple}}}
+\label{p:regles}
+\begin{multicols}{2}
+\section{Créer un personnage}
+Consultez la feuille de personnage et commencez par rédiger un court \mot{profil} avec vos propres mots. Le profil est un point central du jeu.
+
+Vous disposez de \mot{20 PX} à dépenser (ou d'un autre nombre : voyez avec le MJ).
+
+Dépensez tout ou partie de ces PX pour augmenter vos quatre \mot{caractéristiques}. Vous partez de 0. Pour augmenter vos caractéristiques, prenez la règle suivante :
+\begin{itemize}
+\item 1 PX vous donne une caractéristique de 1.
+\item 2 PX vous donne une caractéristique de 2 si vous avez déjà une caractéristique de 1, ce qui fait que vous devez dépenser 3 PX pour obtenir directement une caractéristique de 2 (1+2).
+\item 3 PX vous donne une caractéristique de 3 si vous avez déjà une caractéristique de 2, ce qui fait que vous devez dépenser 6 PX pour obtenir directement une caractéristique de 3 (1+2+3).
+\item Etc.
+\end{itemize}
+À titre de repère, un humain moyen possède 1 dans toutes ses caractéristiques.
+
+\exemple{je veux donner à mon personnage une Agilité (AGI) de 2. Je dois dépenser 3 PX (un pour le niveau 1, deux pour le niveau 2).}
+
+Vous pouvez aussi dépenser des PX en investissant dans des \mot{spécialités}. Chaque spécialité coûte 6 PX.
+
+Sur la feuille de personnage, notez dans « \mot{Dépensés} » le nombre de PX consacrés aux caractéristiques et aux spécialités, et dans « \mot{Réserve} » les PX non utilisés.
+
+À chaque séance, vous pouvez cocher autant d'\mot{Efforts} que vous avez de PX en Réserve (voir la section suivante).
+
+Calculez vos \mot{caractéristiques dérivées} :
+\begin{itemize}
+\item \textbf{Mouvement} (MOV) : 9 + nombre de PX dépensés pour votre score d'AGI ;
+\item \textbf{Points de vie} (PV) : 9 + nombre de PX dépensés pour votre score de FOR ;
+\item \textbf{Initiative} (INI) : 9 + nombre de PX dépensés pour votre score d'ESP ;
+\item \textbf{Pouvoir} (POU) : 9 + nombre de PX dépensés pour votre score de VOL.
+\end{itemize}
+\exemple{j'ai dépensé 6 PX pour obtenir Force (FOR) 3. Mes Points de vie maximum sont donc de 15 ; ils pourront baisser en cours de partie.}
+
+\section{Jouer}
+Pour presque toute action dont l'issue est incertaine, faites un \mot{jet de caractéristique} :
+\begin{itemize}
+\item Prenez la plus pertinente des quatre \mot{caractéristiques}.
+\item Ajoutez \mot{+2} si vous estimez que votre \mot{profil} vous donne un avantage au-delà de la seule caractéristique.
+  \begin{itemize}
+  \item Attention : n'ajoutez pas le bonus de profil aux jets de \mot{combat} ou d'\mot{incantation} décrits dans les sections suivantes, sauf si vous avez dépensé des PX pour acquérir la \mot{spécialité} adéquate.
+  \item Si le profil n'est que marginalement pertinent, ou si le joueur et le MJ ne sont pas d'accord, ajoutez \mot{+1}.
+  \end{itemize}
+\item Ajoutez les \mot{modificateurs} de situation ou d'état applicables. Ils sont tous compris entre -3 et +3.
+\item Ajoutez un jet de dé (d6).
+  \begin{itemize}
+  \item Vous pouvez \mot{forcer le jet} (aussi nommé \mot{faire un Effort}) : lancez deux dés et gardez le meilleur. Si vous le faites \textit{avant} de connaître le jet adverse, ou s'il n'y a pas de jet adverse, cochez 1 Effort. Si vous le faites \textit{après} avoir vu le jet adverse, cochez-en 2. Un autre personnage peut fournir l'un de ces Efforts. Un jet ne peut bénéficier que d'un seul dé supplémentaire.
+  \end{itemize}
+\item Si vous obtenez un 6 naturel \textit{et que la caractéristique utilisée vaut au moins 1}, le dé explose : c'est un \mot{Joker} ! Relancez un dé et ajoutez le nouveau résultat. Par contre, le dé n'explose plus même si vous obtenez à nouveau un 6 (pas de troisième lancer).
+\item Annoncez votre total. Le MJ fait un jet en opposition.
+\item Comparez les résultats :
+  \begin{itemize}
+  \item Si votre résultat est supérieur, vous réussissez ;
+  \item S'il est inférieur, vous échouez ;
+  \item En cas d'égalité, le résultat est mitigé. Le MJ décide de ce qui se passe exactement : par exemple, vous réussissez avec une complication, ou au prix de 1 Point de vie ou de 1 point de Pouvoir ;
+  \item Si les deux camps ont obtenu un Joker, le gagnant obtient une réussite critique, ou le perdant subit un échec critique.
+  \end{itemize}
+\end{itemize}
+
+\section{Combat}
+Le combat est divisé en rounds de 6 secondes.
+
+Les actions sont résolues par ordre décroissant d'\mot{Initiative}. En cas d'égalité, les joueurs choisissent qui agit en premier. En ce qui concerne les PNJ, ces derniers agissent ensemble jouent à la plus haute de leurs Initiatives.
+
+Durant son tour, un personnage peut 1) attaquer ou 2) lancer un sort ou 3) faire autre chose.
+
+Une attaque se résout en comparant un \mot{jet d'attaque} et un \mot{jet de défense}, selon les règles expliquées précédemment.
+
+Pour un \mot{jet d'attaque}, l'attaquant fait un jet d'Agilité (AGI).
+\begin{itemize}
+\item S'il utilise une grosse pièce d'artillerie, comme un canon ou une arme montée, il utilise l'ESP à la place.
+\end{itemize}
+Pour un \mot{jet de défense}, le défenseur fait un jet d'Agilité (AGI) en opposition au jet d'attaque.
+\begin{itemize}
+\item Vous pouvez faire plusieurs jets de défense pendant le round, en plus de votre action normale.
+\end{itemize}
+Si l'attaque réussit, l'attaquant fait un \mot{jet de dommages} avec sa Force (FOR), ou avec le score de Dommages (DOM) de l'arme si elle en a un. Le jet de dommages est un jet de caractéristique : les \mot{Jokers} et les \mot{Efforts} s'appliquent !
+
+Si le défenseur porte une armure, les dommages sont réduits de la valeur d'\mot{ARM}. Les dommages restants sont soustraits des Points de vie du défenseur.
+
+\textit{\mot{Spécialités :}} il existe deux spécialités de combat :
+\begin{itemize}
+\item Combat rapproché (mêlée)
+\item Combat à distance.
+\end{itemize}
+Voir la feuille de personnage pour les détails.
+
+\section{Magie et pouvoirs}
+Cette section concerne les univers où existent des sorts ou des pouvoirs.
+
+Il n'y a pas de sorts ni de pouvoirs prédéfinis dans \ELEMENT{}. Pour utiliser vos pouvoirs, décrivez simplement l'effet que vous voulez créer sur le moment. Le MJ vous aide à le préciser et à en déterminer la durée, la portée, la zone d'effet (le cas échéant) et la \mot{Difficulté} (DIF).
+
+Pour lancer un sort ou utiliser un pouvoir, faites un jet d'\mot{incantation}. Ce jet est un jet d'Esprit (ESP) contre un jet de Difficulté (DIF) lié à l'utilisation du pouvoir.
+
+Si l'incantation réussit, la magie ou le pouvoir opère ; sinon, rien ne se passe.
+
+Notes :
+\begin{itemize}
+\item L'effet exact du sort ou du pouvoir peut dépendre de votre VOL.
+\item Si le sort ou le pouvoir échoue, vous pouvez réessayer au round suivant.
+\end{itemize}
+Dans tous les cas, que le sort ou le pouvoir soit réussi ou pas, vous perdez autant de points de \mot{Pouvoir} que la DIF liée au pouvoir.
+
+\textit{\mot{Spécialités :}} il existe deux niveaux de spécialité en magie :
+\begin{itemize}
+\item Apprenti mage
+\item Maître mage.
+\end{itemize}
+Voir la feuille de personnage pour les détails.
+
+\section{Tests 2d}
+Le MJ peut parfois vous demander de lancer les dés contre l'une de vos \mot{caractéristiques dérivées}.
+
+\exemple{« Fais un test 2d de Mouvement pour plonger sous la porte avant qu'elle ne se referme ».}
+
+Lancez deux d6 et \textit{multipliez-les}.
+
+Si le résultat est inférieur ou égal à votre score, vous réussissez ; sinon, vous échouez.
+
+Faire un \mot{Effort} vous permet de lancer trois dés et de multiplier les deux plus faibles.
+
+\section{Récupération et mort}
+Une heure de repos vous fait regagner un nombre de points de POU égal à un jet de VOL.
+
+Une nuit de repos vous fait regagner un nombre de PV égal à un jet de FOR.
+
+Des soins médicaux experts vous font regagner 2 PV par jour.
+
+Si vos Points de vie ou votre Pouvoir tombent à zéro, vous êtes mort. Il est temps de créer un autre personnage !
+\end{multicols}
+
+%======================================================================== MJ
+\elpage{elrouille}{Règles pour le meneur de jeu}{\elnote{Lisez d'abord les règles de base, page~\pageref{p:regles}}}
+\label{p:mj}
+\mot{Des décisions plutôt que des règles.} Le système d'\ELEMENT{} comporte peu de règles. Le jeu attend plutôt de vous que vous preniez des décisions, en appliquant les outils fournis (jets de caractéristique, états diminués, etc.) aux situations particulières qui surviennent en cours de partie.
+\begin{multicols}{2}
+\section{Difficulté}
+Dans bien des cas, vous pouvez utiliser une caractéristique d'un PNJ comme difficulté d'une action.
+
+\exemple{Roderick, le PJ, tente de se faufiler derrière un ogre. Utilisez l'ESP de l'ogre pour le jet en opposition.}
+
+Quand la caractéristique d'un PNJ ne s'applique pas ou ne convient pas, fixez simplement un niveau de \mot{Difficulté} (DIF) pour le jet, en vous aidant du tableau ci-dessous.
+
+\begin{eltableau}[0.7\linewidth]{Lc}
+\eltete \tete{L'action est…} & \tete{DIF}\\
+Délicate & 1-2\\
+Difficile & 3-4\\
+Redoutable & 5-6\\
+\end{eltableau}
+
+En cas de doute, utilisez une DIF de 2 (Délicat) par défaut.
+
+\exemple{Roderick est sur un toit et tente de sauter d'un immeuble à l'autre. Vous jugez la situation Délicate et utilisez une DIF de 2.}
+
+\section{Degrés de réussite}
+\begin{eltableau}{Lp{1.05in}}
+\eltete \tete{Résultat du jet de caractéristique} & \tete{Issue}\\
+Supérieur au jet adverse, avec un Joker pour le MJ et pour le joueur & Réussite critique\\
+Supérieur au jet adverse & Réussite\\
+Égal au jet adverse & Égalité\\
+Inférieur au jet adverse & Échec\\
+Inférieur au jet adverse, avec un Joker pour le MJ et pour le joueur & Échec critique\\
+\end{eltableau}
+
+Les égalités et les critiques sont l'occasion d'ajouter un rebondissement dramatique à la situation. Les joueurs peuvent aider dans ces situations.
+
+Imaginez comment la scène se déroulerait dans un film.
+
+\mot{Critique :} « Tu réussis, ET… » ou « Tu échoues, ET… ». Le jet gagnant obtient une réussite exceptionnelle, ou le perdant subit un revers supplémentaire.
+
+\mot{Égalité :} « Tu réussis, MAIS… » ou « Tu échoues, MAIS… ». La scène se traduit par une forme de résultat mitigé : réussite partielle, réussite à un prix, échec avec un bénéfice, etc. Si rien d'intéressant ne vous vient ou si vous voulez faire avancer la partie, laissez le joueur choisir une réussite au prix de 1 PV ou de 1 point de POU.
+
+\section{Récompenses en PX}
+Dans une campagne suivie, accordez 1 PX à chaque joueur à la fin de chaque séance. Ces PX vont dans la Réserve.
+
+Entre les séances, les joueurs peuvent dépenser leurs PX de Réserve pour augmenter leurs caractéristiques, acquérir une spécialité ou, pour 3 PX, ajouter à leur profil une phrase reflétant une chose nouvelle que l'expérience leur a apprise.
+
+\section{États}
+Les afflictions comme les poisons ou les maladies ont une caractéristique appelée \mot{Virulence} (VIR). Un personnage qui y est exposé doit réussir un jet de FOR contre la VIR ou en subir les effets. Ces derniers comprennent généralement des dommages et/ou un état diminué.
+
+\begin{eltableau}{Lll}
+\eltete \tete{État} & \tete{Malus aux jets} & \tete{Mouvement}\\
+Légèrement diminué & -1 & Aucun effet\\
+Diminué & -2 & 50~\%\\
+Gravement diminué & -3 & 0\\
+Paralysé & Aucune action, défense -3\textsuperscript{*} & 0\\
+\end{eltableau}
+{\footnotesize\textsuperscript{*}\,-3 contre les attaques à distance. Contre les attaques au contact, les jets de défense échouent automatiquement et les jets de dommages subis sont à +3.\par}
+
+\section{Actions de groupe}
+Dans le cas d'une action de groupe, le personnage le plus compétent fait le jet de caractéristique. Si un ou plusieurs autres personnages lui prêtent main-forte, le jet se fait à +2.
+
+\exemple{pousser un objet lourd pour dégager le passage.}
+
+Mais si la présence du groupe est une gêne, le jet se fait à -2.
+
+\exemple{se faufiler discrètement dans un couloir.}
+
+Un jet de groupe peut être forcé avec un Effort comme n'importe quel autre jet.
+
+\section{Poursuites}
+Les poursuites se déroulent round par round, comme un combat, mais le temps et les distances sont gérés de façon plus narrative.
+
+Chaque camp fait un jet d'AGI à chaque round, dit jet de \mot{poursuite}. Si les personnages restent groupés, faites un seul jet pour le groupe selon la règle des actions de groupe (voir ci-dessus). Les règles ci-dessous supposent que les PJ fuient leurs poursuivants, mais elles s'appliquent de façon inverse s'ils sont les poursuivants.
+
+Si les PJ remportent le jet de poursuite, ils mettent de la distance entre eux et leurs poursuivants :
+\begin{itemize}
+\item Cochez une marque ($\checkmark$) pour le round.
+\item Les PJ gagnent un bonus de +1 aux jets de poursuite suivants.
+\end{itemize}
+Si les PJ perdent le jet de poursuite, ils perdent du terrain :
+\begin{itemize}
+\item Notez un X pour le round.
+\item Ils subissent un malus de -1 aux jets de poursuite suivants.
+\end{itemize}
+En cas d'égalité, les PJ ne gagnent ni ne perdent de terrain ce round-ci.
+
+Les bonus et malus se cumulent au fil de la poursuite. Décrivez l'action et laissez aux joueurs l'occasion de faire preuve de créativité et d'employer des tactiques astucieuses pour faciliter leur fuite ou ralentir leurs poursuivants, en accordant au besoin d'autres modificateurs ponctuels.
+
+Si le ou les PJ obtiennent quatre $\checkmark$ avant quatre X, ils parviennent à s'échapper. S'ils obtiennent quatre X avant quatre $\checkmark$, leurs poursuivants les rattrapent ou les acculent.
+
+\section{Zones d'effet}
+La \mot{Zone d'Effet} (ZE) est une caractéristique qui représente le nombre de cibles pouvant être affectées par une rafale, une explosion, un sort ou une attaque similaire.
+
+Une attaque de ZE 2 ou plus peut toucher plusieurs cibles avec un seul jet d'attaque ou d'incantation.
+
+Résolvez l'effet séparément pour chaque cible : chacune fait son propre jet de défense et subit, le cas échéant, son propre jet de dommages.
+\end{multicols}
+
+%======================================================================== MAGIE
+\elpage{elrouille}{Magie et pouvoirs}{\elnote{Version en ligne : gildorgames.com/digital-toolset}}
+\label{p:magie}
+Voici quelques repères pour déterminer le fonctionnement des sorts ou des pouvoirs et leur attribuer une DIF.
+
+{\renewcommand{\arraystretch}{1.3}\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{2.45in}L>{\centering\arraybackslash}p{0.55in}}
+\eltete \tete{Type d'effet} & \tete{Ampleur} & \tete{DIF à ajouter}\\
+\rowcolor{elfond} \textbf{Inflige des dommages} & Jet de VOL. Les cibles font un jet d'AGI contre le jet d'incantation pour l'éviter. & +1\\
+\textbf{Diminue la cible} (les cibles non consentantes font un jet contre le jet d'incantation pour résister ; la caractéristique utilisée dépend de la source de l'effet) &
+  Légèrement diminué (jets -1)\newline Diminué (jets -2, Mouvement 50~\%)\newline Gravement diminué (jets -3, Mouvement 0)\newline Paralysé (aucune action, Mouvement 0, malus en défense, voir p.~\pageref{p:mj}) &
+  +1\newline +2\newline +3\newline +4\\
+\rowcolor{elfond} \textbf{Change l'apparence de la cible} & Mêmes taille et silhouette générales. Les caractéristiques ne changent pas. & +1\\
+\textbf{Change la forme de la cible} & En un animal naturel. Les caractéristiques deviennent celles de la nouvelle forme. Les cibles non consentantes font un jet de VOL contre le jet d'incantation pour résister. & +2\\
+\rowcolor{elfond} \textbf{Contrôle l'esprit d'une cible} & Donne un ordre d'au plus VOL mots. Les cibles non consentantes font un jet de VOL contre le jet d'incantation pour résister. & +3\\
+\textbf{Crée une illusion} (image réaliste mais immatérielle ; les cibles font un jet d'ESP contre le jet d'incantation pour déceler la supercherie) &
+  Illusion fixe (immobile), sans son\newline Illusion mobile, sans son\newline Illusion mobile et sonore (paroles comprises) & +0\newline +1\newline +2\\
+\rowcolor{elfond} \textbf{Procure des perceptions} & Détection simple de la magie, de l'invisibilité, sens accrus, etc. & +1\\
+\textbf{Protège} & ARM égale à la VOL & +1\\
+\rowcolor{elfond} \textbf{Soigne} & VOL Points de vie\newline Un jet de VOL en Points de vie & +1\newline +2\\
+\textbf{Augmente ou diminue une caractéristique} (les cibles non consentantes font un jet de cette caractéristique contre le jet d'incantation pour résister) & D'un point\newline De VOL points & +1\newline +2\\
+\rowcolor{elfond} \textbf{Lit les pensées d'une cible} & Lit les pensées superficielles ou fait ressurgir un souvenir. Les cibles non consentantes font un jet de VOL contre le jet d'incantation pour résister. & +3\\
+\textbf{Invoque ou relève une ou plusieurs créatures} (elles ne sont sous le contrôle du lanceur que si l'on ajoute la DIF de durée du contrôle) &
+  VOL créatures avec 1 dans chaque caractéristique + 1 attribut de créature\newline Une créature avec les mêmes valeurs de caractéristiques que le lanceur (éventuellement dans un autre ordre) + 3 attributs de créature & +2\newline +3\\
+\rowcolor{elfond} \textbf{Télékinésie} (déplacer des objets ou des créatures par la pensée ; les cibles non consentantes font un jet de FOR contre le jet d'incantation pour résister) &
+  Jusqu'à VOL kg\newline Jusqu'à VOL × 10 kg\newline Jusqu'à VOL × 100 kg\newline Jusqu'à VOL tonnes & +1\newline +2\newline +3\newline +4\\
+\textbf{Téléporte une cible consentante} & Jusqu'à VOL × 10 m\newline Jusqu'à VOL × 10 km\newline En tout lieu connu & +3\newline +4\newline +5\\
+\rowcolor{elfond} \textbf{Rend la cible invisible} & L'effet prend fin si la cible attaque ou lance un sort. & +1\\
+\end{tabularx}}
+
+\medskip
+\begin{minipage}[t]{0.47\linewidth}
+Augmentez la DIF selon la zone d'effet, la portée ou la durée :
+
+\begin{eltableau}{Llc}
+\eltete \tete{Paramètre} & \tete{Ampleur} & \tete{DIF}\\
+Affecte plusieurs cibles & ZE = VOL & +1\\
+Peut être lancé à distance & VOL × 10 m & +1\\
+A une durée & VOL rounds & +0\\
+ & VOL minutes & +1\\
+ & VOL heures & +2\\
+\end{eltableau}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\exemple{la joueuse décide de lancer un sort qui fait jaillir du sol des lianes pour immobiliser ses ennemis. Le MJ estime que cela rend les cibles gravement diminuées (+3 DIF). De plus, le sort peut être lancé à distance (+1 DIF), affecte plusieurs cibles (+1 DIF) et dure VOL rounds (+0 DIF). La DIF totale du sort est de 5. La joueuse fait un jet d'incantation contre un jet de DIF 5. Si l'incantation réussit, le MJ décide que chaque cible doit faire un jet de FOR contre le jet d'incantation pour résister à l'effet.}
+\end{minipage}
+
+%======================================================================== ARMES
+\elpage{elbrun}{Armures et armes}{}
+\label{p:armes}
+\begin{minipage}[t]{0.36\linewidth}
+\section{Armures}
+Une armure absorbe les dommages aux Points de vie à hauteur de sa valeur d'\mot{ARM} ; l'excédent est déduit des Points de vie de celui qui la porte. Si un personnage bénéficie de plusieurs sources d'ARM, seule la plus élevée s'applique.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.6\linewidth}\vspace{0.6em}
+\begin{eltableau}{lcL}
+\eltete \tete{Armure} & \tete{ARM} & \tete{Notes}\\
+Armure médiévale & 2 & Nécessite la spécialité Combat rapproché pour en bénéficier\\
+Bouclier & – & Donne +1 aux jets de défense\\
+Gilet pare-éclats / Kevlar & 2\textsuperscript{*} & \textsuperscript{*}ARM 4 contre les balles\\
+Combinaison spatiale & 1 & Si elle est percée, le vide inflige un jet de DOM 0 par round\\
+Combinaison spatiale de combat & 4 & \\
+Armure de combat & 5 & Portée par les marines des univers futuristes\\
+Armure assistée & 10 & Peut être équipée de propulseurs et/ou d'armes intégrées\\
+\end{eltableau}
+\end{minipage}
+
+\section{Armes}
+La \mot{portée de base} est la distance, en mètres, à laquelle l'arme peut tirer sans malus au jet d'attaque. L'arme peut tirer jusqu'au double de cette distance à -1 au jet d'attaque, au triple à -2 et au quadruple à -3.
+La \mot{ZE} représente le nombre de cibles de taille humaine qui peuvent être affectées par l'attaque, si elles sont proches les unes des autres et si elles ratent leur jet de défense.
+
+{\footnotesize
+\begin{eltableau}{>{\RaggedRight\arraybackslash}p{2.1in}cccL}
+\eltete \tete{Arme} & \tete{Portée (m)} & \tete{DOM} & \tete{ZE} & \tete{Notes}\\
+Coup de poing, de pied, charge à mains nues & – & FOR-2 & – & Si l'attaque fait tomber la cible à 0 PV, elle est assommée au lieu d'être tuée\\
+Arme improvisée & variable & FOR-1 & – & Pierre, planche, club de golf, bouteille cassée, etc.\\
+Arme de contact à une main & – & FOR & – & Avec une arme dans chaque main, le bonus de Combat rapproché peut être réparti entre attaque, défense et dommages\\
+Arme de contact à deux mains & – & FOR+1 & – & Épée à deux mains, grande hache, hallebarde, etc.\\
+Arme de jet & 10 & FOR & – & Lance, couteau de lancer, hachette, javelot, etc.\\
+Attaque de créature & – & FOR & – & Griffes, crocs, armes maniées, etc.\\
+Arc et flèches & 50 & 1 & – & Pas de tir en rafale\\
+Arbalète & 50 & 2 & – & Un round de rechargement après chaque tir\\
+Pistolet / revolver & 25 & 2 & – & \\
+Pistolet-mitrailleur & 25 & 2 & 1 ou 2 & Tir au coup par coup ou en rafale (ZE 1 ou 2)\\
+Fusil de chasse & 50 & 3 & – & \\
+Fusil d'assaut & 50 & 3 & 1 ou 2 & Tir au coup par coup ou en rafale (ZE 1 ou 2)\\
+Fusil à pompe & 25 & 4 & – & Le malus de portée s'applique aux dommages, pas à l'attaque\\
+Tronçonneuse & – & 5 & – & Sur un échec critique : blesse l'utilisateur\\
+Mitrailleuse lourde & 75 & 5 & 2 & Non portable, sauf en science-fiction\\
+Fusil de précision & 100 & 5 & – & Pas de tir en rafale\\
+Lance-flammes & 5 & 5 & 4 & Ignore les armures partielles\\
+Grenade à fragmentation & 10 & 5 & 4 & \\
+Canon à poudre noire & 100 & 5 & 4 & Un round de rechargement après chaque tir\\
+Pistolet à impulsion électrique / Taser & 5 & – & – & La cible fait un jet de FOR contre DIF 3, sinon elle est gravement diminuée pendant 1 round\\
+Matraque électrique & – & FOR-1 & – & La cible fait un jet de FOR contre DIF 3, sinon elle est gravement diminuée pendant 1 round\\
+Canon de char ou antichar & 150 & 8 & 4 & Arme lourde : utilisez l'ESP, pas l'AGI\\
+Pistolet blaster & 25 & 3 & – & Arme de science-fiction\\
+Sabre laser & – & FOR+3 & – & Ignore l'armure. Le bonus de Combat rapproché peut s'appliquer aux jets de défense contre les blasters\\
+\end{eltableau}}
+
+%======================================================================== VÉHICULES
+\elpage{elbrun}{Véhicules}{}
+\label{p:vehicules}
+\begin{multicols}{2}
+Les véhicules vont de la bicyclette à la voiture, en passant par les chars, les avions, les vaisseaux spatiaux et les mechas. Les véhicules ne sont pas des personnages : ils n'ont ni tour de jeu ni actions propres. Mais des personnages peuvent les piloter ou les attaquer, d'où leurs caractéristiques :
+\begin{itemize}
+\item \mot{Équipage/Passagers} indique combien de personnes sont nécessaires pour faire fonctionner le véhicule (systèmes d'armes compris). Le nombre après la barre oblique (/) indique combien de passagers supplémentaires il peut transporter.
+\item \mot{AGI} représente la maniabilité. C'est la caractéristique utilisée pour les jets de conduite ou de pilotage (le jet peut être modifié par le bonus de profil du pilote ou par un Effort). L'AGI sert aussi aux jets de défense quand le véhicule est la cible d'une attaque. Les jets d'attaque depuis le véhicule utilisent les caractéristiques de l'attaquant.
+\item \mot{Mouvement} indique l'accélération du véhicule, suivie de sa vitesse maximale (en mètres par round si vous utilisez une carte). Il s'agit de la vitesse dans des situations de combat typiques, et non du maximum théorique.
+\item \mot{ARM} est la valeur déduite de tous les dommages infligés au véhicule. L'excédent est retiré de ses Points de vie.
+\item \mot{Points de vie} représente les dommages que le véhicule peut encaisser avant d'être mis hors d'usage.
+\item \mot{Notes/Équipements} regroupe les systèmes d'armes et autres particularités. N'oubliez pas : les armes montées utilisent l'ESP de l'opérateur, pas son AGI.
+\end{itemize}
+\columnbreak
+\elimage{vehicules}
+
+\begin{elencadre}[title=POURSUITES EN VÉHICULE]
+Voir les règles de poursuite page~\pageref{p:mj}. Faites les jets avec l'AGI de chaque véhicule et le bonus de profil de chaque pilote, s'il s'applique. Les modificateurs suivants peuvent s'ajouter :
+\begin{itemize}
+\item \mot{Vitesse relative :} si le Mouvement d'un camp dépasse celui de l'autre, ce camp gagne +1 à son jet (jusqu'à 50~\% plus rapide), +2 (de 50 à 100~\% plus rapide) ou +3 (plus de 100~\% plus rapide).
+\item \mot{Dommages :} un véhicule endommagé subit un malus à ses jets : -1 s'il a perdu 25~\% de ses Points de vie, -2 s'il en a perdu 50~\%, -3 s'il en a perdu 75~\%.
+\end{itemize}
+Selon les règles de poursuite, si le poursuivant réussit son jet, il gagne du terrain. Il peut alors faire feu sur le véhicule qu'il poursuit.
+\end{elencadre}
+\end{multicols}
+
+\newcommand{\entetevehicules}[1]{\eltete \tete{#1} & \tete{Équip./Pass.} & \tete{AGI} & \tete{Mouvement} & \tete{ARM} & \tete{PV} & \tete{Notes/Équipements}\\}
+{\footnotesize
+\begin{eltableau}{WcccccL}
+\entetevehicules{Véhicules terrestres}
+Voiture moderne & 1/4 & 3 & 40/80 & 3 & 8 & \\
+Voiture du début du XX\textsuperscript{e} siècle & 1/3 & 3 & 10/30 & 3 & 7 & Ford A, etc.\\
+Calèche & 1/3 & 2 & 20\textsuperscript{*} & 2 & 7 & \textsuperscript{*}ou Mouvement d'un autre animal\\
+Moto & 1/1 & 4 & 40/72 & 2 & 6 & \\
+Semi-remorque & 1/1 & 1 & 10/60 & 4 & 12 & Mack, Peterbilt, etc.\\
+Char Sherman (Seconde Guerre mondiale) & 5 & 1 & 10/20 & 8 & 16 & Canon de char, 2 mitrailleuses\\
+\end{eltableau}
+\begin{eltableau}{WcccccL}
+\entetevehicules{Aéronefs}
+Bombardier (Seconde Guerre mondiale) & 10 & 2 & 20/250 & 2 & 15 & 8 mitrailleuses lourdes, bombes\\
+Hélicoptère & 1/3 & 3 & 40/100 & 2 & 9 & \\
+Petit avion à hélice & 1/3 & 3 & 40/100 & 2 & 10 & Cessna Skyhawk, etc.\\
+Chasseur à réaction moderne & 1 & 4 & 100/1400 & 4 & 12 & Canon automatique, missiles, bombes\\
+Chasseur (Seconde Guerre mondiale) & 1 & 3 & 40/300 & 2 & 10 & 6 mitrailleuses lourdes\\
+\end{eltableau}
+\begin{eltableau}{WcccccL}
+\entetevehicules{Navires}
+Galion & 20/80 & 1 & 4/12 & 4 & 16 & 46 canons à poudre noire\\
+Petit yacht & 1/9 & 2 & 4/20 & 2 & 11 & \\
+U-Boot (Seconde Guerre mondiale) & 52 & 1 & 5/15 & 3 & 11 & \\
+\end{eltableau}}
+
+%======================================================================== MONSTRES
+\elpage{elgris}{Monstres}{\elnote{Version en ligne : gildorgames.com/digital-toolset}}
+\label{p:monstres}
+Les PNJ uniques se construisent comme des PJ, mais les créatures et les PNJ génériques suivent des règles un peu différentes. Plutôt que de piocher dans un bestiaire, \ELEMENT{} vous encourage à créer vos propres monstres originaux : trouvez un concept et donnez-lui des caractéristiques, ou tirez les caractéristiques au hasard et trouvez-leur ensuite un concept.
+
+\begin{multicols}{2}
+\begin{tcolorbox}[enhanced,colback=white,colframe=elgris,boxrule=1pt,arc=0pt,
+  title={ÉLÉMENTAIRE (FEU, EAU, AIR OU TERRE)},fonttitle=\elheadfont\small,colbacktitle=elgris,
+  underlay={\begin{tcbclipinterior}\node[inner sep=0,opacity=0.5] at (interior.center)
+    {\IfFileExists{images/papier.jpg}{\includegraphics[width=\linewidth,height=3in]{papier.jpg}}{}};\end{tcbclipinterior}}]
+\small
+\begin{tabular}{@{}ll@{\hspace{1.2em}}ll@{}}
+\textbf{AGI} 3 & & \textbf{Mouvement} & 15 (30 dans son élément)\\
+\textbf{FOR} 4 & & \textbf{Points de vie} & 19\\
+\textbf{ESP} 0 & & \textbf{Initiative} & 9\\
+\textbf{VOL} 0 & & \textbf{Pouvoir} & 9\\
+\end{tabular}
+
+\mot{Immunité élémentaire :} immunisé contre son propre élément.\\
+\mot{Forme malléable :} ARM 8 contre les attaques non magiques.\\
+\mot{Faiblesse :} subit +3 dommages de l'élément opposé (feu contre eau, air contre terre).
+
+\textit{Les élémentaires sont des esprits d'énergie pure, invoqués par la sorcellerie et déchaînés sur le monde en une tempête de dévastation incontrôlée (car ils sont plus faciles à invoquer qu'à maîtriser).}
+\end{tcolorbox}
+
+\begin{itemize}
+\item \mot{Description :} c'est sans doute la partie la plus importante, car les joueurs se souviendront d'un monstre pour ses détails évocateurs, pas pour son profil technique. Réfléchissez à ce qui le rend unique, intéressant et effrayant.
+\item \mot{Attributs :} les monstres n'ont ni PX, ni profil, ni spécialités, ni Efforts. À la place, ils ont des attributs de créature (capacités spéciales ou faiblesses). Choisissez-les parmi les exemples de la page suivante, ou inventez les vôtres.
+\item \mot{Sbires :} donnez aux PNJ négligeables FOR 0 et 3 ou 6 PV si vous voulez limiter leurs dommages et qu'ils tombent en un ou deux coups.
+\end{itemize}
+\columnbreak
+\section{Repères}
+\begin{itemize}
+\item \mot{AGI :} sert aux jets d'attaque et de défense. Un grand monstre dangereux peut avoir une AGI faible du fait de sa taille, compensée par l'attribut Combattant féroce.
+\item \mot{FOR :} en général, plus c'est gros, plus elle est élevée. Sert de base aux Points de vie et aux jets de dommages.
+\item \mot{ESP :} les animaux ont généralement un ESP faible, assorti de l'attribut Sens aiguisés. On considère que la créature a des sens adaptés à son milieu (si elle vit sous terre, elle voit sans doute dans le noir, par exemple).
+\item \mot{Mouvement :} contrairement aux PJ, il peut être sans rapport avec l'AGI et comporter plusieurs modes de déplacement (vol, par exemple).
+\item \mot{Points de vie :} généralement calculés normalement, mais ils peuvent être plus élevés. Les créatures petites ou négligeables avec FOR 0 peuvent avoir moins de 9 PV : 6 pour une « petite » créature, 3 pour une créature « minuscule ».
+\item \mot{Pouvoir :} vous pouvez utiliser des tests 2d de Pouvoir pour vérifier le moral d'un monstre et savoir s'il fuit quand le combat tourne en sa défaveur.
+\end{itemize}
+\end{multicols}
+
+\section{Générateur de monstres aléatoires}
+{\footnotesize
+\begin{eltableau}{cLcccc>{\RaggedRight\arraybackslash}p{1.25in}}
+\eltete \tete{d6} & \tete{Type de monstre / exemples} & \tete{AGI} & \tete{FOR} & \tete{ESP} & \tete{VOL} & \tete{Nombre d'attributs (page suivante)}\\
+1 & \textbf{Humanoïde :} orques, ogres, gobelins, trolls, Profonds & d3 & d6-1 & d3-1 & d3-1 & d3\\
+2 & \textbf{Prédateur :} rats géants, araignées géantes, loups, xénomorphes & d3+1 & d6-1 & d3-1 & d3-1 & « Sens aiguisés » + d3 autres\\
+3 & \textbf{Mort-vivant / extraplanaire :} zombies, vampires, démons & d6-1 & d3+1 & d6-1 & d6-1 & « Dur à tuer » + d6 autres\\
+4 & \textbf{Bête géante :} dragons, géants, dinosaures, singes géants & d3-1 & d6+5 & d3-1 & d6 & « Combattant féroce » + d6 autres\\
+5 & \textbf{Créature artificielle :} golems, robots, horreurs rapiécées, automates & d3-1 & d6+1 & d3-1 & d3-1 & « Armure » + d6 autres\\
+6 & \textbf{Horreur indicible :} ce que l'Homme n'était pas censé connaître… & d6 & d6+3 & d6 & d6 & « Peur » + d6 autres\\
+\end{eltableau}}
+
+%======================================================================== ATTRIBUTS DE CRÉATURE
+\elpage{elgris}{Attributs de créature}{\elnote{Comment lancer un d66 ? Voir page~\pageref{p:d66}}}
+\label{p:attributs}
+Les valeurs sont tirées au hasard : « DOM d6 » signifie que vous lancez un d6 pour déterminer le score de DOM, pas les dommages eux-mêmes. « Une action (test 2d de X) pour s'en libérer » signifie que la cible peut consacrer son action à un test 2d du score indiqué pour mettre fin à l'effet.
+
+{\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{eltableau}{cL}
+\eltete \tete{d66} & \tete{36 attributs de créature}\\
+11 & \mot{Armure :} une armure naturelle ou portée donne ARM d3+1.\\
+12 & \mot{Souffle :} souffle une substance toxique tous les 3 rounds. AGI contre DIF d3+1 pour l'éviter, ZE d3+1, DOM d6+5.\\
+13 & \mot{Charge ou bond :} s'il engage le combat après s'être déplacé d'au moins la moitié de son Mouvement, sa première attaque inflige +2 dommages (si elle touche).\\
+14 & \mot{Charme :} peut contrôler une cible qui rate un jet de VOL contre la VOL de la créature. Une action (test 2d de Pouvoir) pour s'en libérer.\\
+15 & \mot{Doppelgänger :} peut prendre l'apparence et imiter la voix de toute personne qu'il touche. Ses caractéristiques ne changent pas.\\
+16 & \mot{Mort explosive :} à sa mort, tous ceux qui se trouvent à 10 m ou moins font un jet d'AGI contre DIF 2, sinon ils subissent un jet de dommages normal.\\
+21 & \mot{Peur :} tous ceux qui la voient doivent réussir un jet de VOL contre DIF d3, sinon ils sont légèrement diminués. Une action (test 2d de Pouvoir) pour s'en libérer.\\
+22 & \mot{Combattant féroce :} +d3 aux jets d'attaque.\\
+23 & \mot{Aura fétide :} tous ceux qui se trouvent à 10 m ou moins doivent réussir un jet de FOR contre DIF d3+1, sinon ils sont diminués. Une action (test 2d de PV) pour s'en libérer.\\
+24 & \mot{Étreinte :} la cible ne subit aucun dommage mais est gravement diminuée. Une action (test 2d de Mouvement ou de PV max) pour s'en libérer.\\
+25 & \mot{Dur à tuer :} la première fois qu'elle tombe à 0 PV, la créature utilise son action pour récupérer autant de PV qu'un jet de FOR.\\
+26 & \mot{Immunité :} immunisée contre les attaques non magiques, sauf les armes en argent si sa forme est solide.\\
+31 & \mot{Incapacitant :} comme Absorption de vie ci-dessous, mais au lieu de perdre de la FOR, la cible est diminuée. Une action (test 2d de PV) pour s'en libérer.\\
+32 & \mot{Magie innée :} peut utiliser d6 sorts ou pouvoirs appropriés, sans jet de DIF pour les lancer.\\
+33 & \mot{Apparition terrifiante :} lors de la première rencontre, les cibles doivent réussir un test 2d d'Initiative, sinon elles n'agissent pas au premier round.\\
+34 & \mot{Sens aiguisés :} +3 aux jets d'ESP qui reposent sur la vue, l'ouïe ou l'odorat.\\
+35 & \mot{Absorption de vie :} inflige des dommages normaux ; de plus, la cible doit réussir un jet de FOR contre le jet de dommages, sinon elle perd 1 point de FOR pendant 24 heures.\\
+36 & \mot{Sensibilité à la lumière :} légèrement diminuée en lumière vive, diminuée en plein soleil.\\
+41 & \mot{Imitation :} peut imiter parfaitement la voix de toute personne qu'elle a entendue.\\
+42 & \mot{Attaques multiples :} attaque plusieurs fois à son tour (d6 : 1-3, deux fois ; 4-5, trois fois ; 6, quatre fois).\\
+43 & \mot{Poison paralysant :} comme Venin, mais au lieu de dommages supplémentaires, la cible est paralysée. Une action (test 2d de PV) pour s'en libérer.\\
+44 & \mot{Pétrification :} peut changer en pierre une cible qui rate un jet de FOR contre DIF d3+1. Une action (test 2d de PV) pour s'en libérer.\\
+45 & \mot{Attaques à distance :} peut attaquer des cibles situées à d6 × 10 m ou moins. Mêmes dommages qu'au contact.\\
+46 & \mot{Régénération :} récupère 2 PV par round, même en dessous de 0 PV. Ne peut être détruite que par le feu ou l'acide.\\
+51 & \mot{Résistance :} ARM d3+4 contre les attaques non magiques, sauf les armes en argent si sa forme est solide.\\
+52 & \mot{Hurlement :} peut hurler tous les 3 rounds ; les cibles doivent réussir un jet de FOR contre DIF d3+1, sinon elles sont diminuées. Une action (test 2d de PV) pour s'en libérer.\\
+53 & \mot{Métamorphe :} peut prendre une autre forme (d6 : 1-3, humaine ; 4-6, animale). Sous forme animale, ses caractéristiques deviennent celles de l'animal.\\
+54 & \mot{Déplacement spécial :} d6 : 1-2, escalade ; 3-4, vol ; 5, nage ; 6, fouissement. Le vol se fait à 3 × le Mouvement, les autres au Mouvement normal.\\
+55 & \mot{Division :} peut se diviser en deux versions d'elle-même, chacune avec un point de FOR de moins que l'original.\\
+56 & \mot{Collant :} si la créature est touchée par une arme de contact, son porteur doit réussir un jet de FOR contre DIF 2, sinon l'arme reste coincée.\\
+61 & \mot{Avaleur :} si la créature obtient un Joker sur son jet de dommages, la cible est avalée et subit des dommages à chaque round.\\
+62 & \mot{Nuée :} composée de milliers de créatures minuscules ; quiconque entre en contact avec elle subit un jet de DOM d3-1 à chaque round.\\
+63 & \mot{Télépathie :} peut communiquer par télépathie ou en rêve avec toute personne située à (d6 : 1-4, 100 m ; 5-6, 100 km) ou moins.\\
+64 & \mot{Aura toxique :} quiconque se trouve à 10 m ou moins de la créature perd d3 PV à chaque round.\\
+65 & \mot{Venin :} quand elle touche, la cible doit réussir un jet de FOR contre VIR d3+1, sinon elle subit des dommages supplémentaires égaux au jet de VIR.\\
+66 & \mot{Faiblesse :} subit +3 dommages de (d6 : 1-2, feu ; 3-4, froid ; 5-6, argent), ou d'autre chose.\\
+\end{eltableau}}
+
+%======================================================================== EXEMPLE DE PERSONNAGE
+\elpage{elbleu}{Exemple de personnage}{\elimage[1.6in]{logo}}
+\label{p:exemple}
+\begin{multicols}{2}
+{\elheadfont\Large\textcolor{accent}{Messire Dandywine}}
+
+\begin{eltableau}{lcLc}
+\eltete \tete{Caractéristique} & \tete{Valeur} & \tete{Score dérivé} & \tete{Max}\\
+\elicone{icone-agilite}\ AGILITÉ & 3 & Mouvement & 15\\
+\elicone{icone-force}\ FORCE & 2 & Points de vie & 12\\
+\elicone{icone-esprit}\ ESPRIT & 1 & Initiative & 10\\
+\elicone{icone-volonte}\ VOLONTÉ & 2 & Pouvoir & 12\\
+\end{eltableau}
+
+\mot{Expérience (PX) :} 19 dépensés, 1 en réserve.\\
+\mot{Spécialité :} \coche\ Combat rapproché (mêlée).
+
+\begin{elencadre}[title=PROFIL]
+\itshape Fine lame aussi flamboyante qu'extravagante, Dandywine fut jadis l'un des gardes personnels du roi, et se tailla vite une réputation pour ses exploits intrépides et les cœurs qu'il ravissait. Hélas, un mari jaloux, le transmutateur Leandric, lui jeta un puissant sortilège qui l'affligea d'une tête de cheval. Jugé inapte à son rôle, Dandywine perdit sa place au service du roi à cause de sa nouvelle apparence. Il parcourt désormais le pays en quête d'un remède et donnerait n'importe quoi pour retrouver son visage.
+\end{elencadre}
+
+\begin{center}\elimage[0.62\linewidth]{dandywine}\end{center}
+\columnbreak
+
+\section{Exemples de jeu}
+\mot{Exemple 1.} Dandywine escalade la muraille d'un château à l'aide de sa corde, dans l'intention de se glisser par la fenêtre de la chambre de Dame Terce et de l'enlever à la faveur de la nuit. Parvient-il à grimper ?
+\begin{itemize}
+\item \textbf{Joueur :} AGI de Dandywine (3) + dé (3) = 6
+\item \textbf{MJ :} DIF de l'escalade (2) + dé (5) = 7 (le MJ a fixé la DIF à 2)
+\end{itemize}
+Dandywine échoue ! Le MJ décide de ce que cela signifie, ou fait un autre jet pour savoir si la conséquence est simplement fâcheuse (la corde est trop courte) ou bien pire (l'alerte est donnée, Dandywine tombe…).
+
+Le joueur aurait-il pu ajouter +2 pour le profil de Dandywine ? C'est discutable. D'un côté, escalader des murailles n'est pas quelque chose qu'il a appris en tant que garde du roi : utiliser l'Agilité seule se justifie. De l'autre, le profil évoque ses « exploits intrépides et les cœurs qu'il ravissait », ce qui correspond bien à ce qu'il est en train de faire. Dans les cas limites comme celui-ci, il est souvent judicieux de couper la poire en deux et d'utiliser +1.
+
+\mot{Exemple 2.} Dandywine tente de se faufiler devant l'un des gardes de Leandric. Avant de lancer les dés, le joueur annonce qu'il utilise son unique Effort disponible : il lancera donc deux dés.
+\begin{itemize}
+\item \textbf{Joueur :} AGI de Dandywine (3) + meilleur des deux dés (6)
+\end{itemize}
+Avec un Effort, on ne garde que le meilleur des deux dés. Comme c'est un 6, le dé explose : Joker ! Le joueur relance un dé et obtient 1. Son total est de 3 + 6 + 1 = 10.
+\begin{itemize}
+\item \textbf{MJ :} ESP du garde (1) + profil (+2) + dé (2) = 5
+\end{itemize}
+Réussite ! Dandywine se faufile devant le garde. \textit{Remarque : le MJ a créé ce garde comme un PNJ unique doté d'un profil de garde. Il aurait pu le traiter comme un « monstre » générique ; dans ce cas, le garde n'aurait pas eu de profil.}
+\end{multicols}
+
+%======================================================================== CONVERSIONS
+\elpage{elgris}{Conversions depuis d'autres systèmes}{\elnote{Réservé à ceux qui aiment la technique !}}
+\label{p:conversions}
+Vous pouvez utiliser \ELEMENT{} pour jouer n'importe quelle aventure publiée, car il est facile d'improviser des caractéristiques, même à la volée. Ces tableaux donnent quelques repères pour convertir approximativement les caractéristiques de trois autres systèmes populaires. Les termes sont ceux des éditions françaises.
+
+\newcommand{\tetesconv}[1]{\eltete \tete{#1} & \tete{D\&D 5e (B/X en notes)} & \tete{L'Appel de Cthulhu 7e} & \tete{Savage Worlds (SaWo)}\\}
+{\scriptsize\renewcommand{\arraystretch}{1.1}
+\begin{eltableau}{QLLL}
+\tetesconv{ELEMENT}
+\textbf{AGI / Mouvement} & AGI = modificateur de DEX\textsuperscript{2}. Mouvement = (4 × Vitesse en pieds) ÷ 10, soit environ Vitesse en mètres × 1,33 & Convertir la DEX selon les valeurs ci-dessous. Mouvement = MVT × 1,5 & Convertir l'Agilité SaWo selon les valeurs ci-dessous. Mouvement = 2 × Allure\\
+\textbf{FOR / Points de vie} & FOR = moyenne des modificateurs de Force et de Constitution\textsuperscript{1, 2}. Taille G : +1 FOR ; TG : +2 FOR ; Gig : +3 FOR. PV : calcul normal, ou points de vie D\&D ÷ 5\textsuperscript{3} & Convertir la moyenne de TAI, FOR et CON selon les valeurs ci-dessous. PV : calcul normal, ou points de vie AdC & Convertir la moyenne de Vigueur et Force SaWo selon les valeurs ci-dessous. Taille 1-3 : +1 FOR ; 4-6 : +2 FOR ; 7-9 : +3 FOR. PV : calcul normal\\
+\textbf{ESP / Initiative} & ESP = moyenne des modificateurs d'Intelligence et de Sagesse\textsuperscript{1, 2}. Initiative : calcul normal & Convertir l'INT, ou la moyenne de INT et ÉDU, selon les valeurs ci-dessous. Initiative : calcul normal & Convertir l'Intellect SaWo selon les valeurs ci-dessous. Animal (A) : ESP 0 ou 1. Initiative : calcul normal\\
+\textbf{VOL / Pouvoir} & VOL = modificateur de Charisme\textsuperscript{2}. Pouvoir : calcul normal & Convertir le POU de L'Appel de Cthulhu selon les valeurs ci-dessous. Pouvoir : calcul normal & Convertir l'Âme SaWo selon les valeurs ci-dessous. Pouvoir : calcul normal\\
+\textbf{ARM} & Convertir le bonus de CA dû à une armure naturelle ou portée (sans compter le bonus de DEX) : +1 à +3 = ARM 1 ; +4 à +6 = ARM 2 ; +7 à +9 = ARM 3 & ARM = Armure (même valeur) & ARM = Armure (même valeur)\\
+\textbf{DIF / VIR} & DD 1-4 = DIF 0 ; DD 5-9 = DIF 1 ; DD 10-14 = DIF 2 ; DD 15-19 = DIF 3 ; DD 20-24 = DIF 4. Sorts : DIF = niveau du sort & Ordinaire = DIF 1-2 ; Majeure = DIF 3-4 ; Extrême = DIF 5-6 & Les jets normaux de compétence ou d'attribut sont à DIF 2. Ajustez la DIF du modificateur Savage Worlds divisé par 2\\
+\textbf{Dommages} (hors contact ; au contact, calcul normal) & DOM = dommages moyens D\&D ÷ 5\textsuperscript{5} & Fixer un score de DOM qui donne un jet moyen similaire dans les deux systèmes & DOM = dommages moyens SaWo - 6, arrondi à l'inférieur (au supérieur pour les armes lourdes)\\
+\textbf{Bonus de profil} & Selon l'origine, la classe, les dons et les compétences & Selon l'occupation et les compétences & Selon les compétences et les Atouts\\
+\textbf{Attributs de créature} & \multicolumn{3}{l}{Donnez les attributs équivalents nécessaires pour refléter les capacités, compétences et atouts importants du monstre.}\\
+\end{eltableau}}
+
+\begin{minipage}[t]{0.49\linewidth}
+\subsection{Valeurs des caractéristiques}
+{\scriptsize
+\begin{eltableau}{cLcc}
+\eltete \tete{ELEMENT} & \tete{D\&D 5e} & \tete{AdC 7e} & \tete{SaWo}\\
+0 & Modificateur inférieur à 0 & 01-30 & d4\\
+1 & Modificateur 0 ou +1 & 31-55 & d6\\
+2 & Modificateur +2 & 56-70 & d8\\
+3 & Modificateur +3 & 71-80 & d10\\
+4 & Modificateur +4 & 81-90 & d12\\
+5 & Modificateur +5 & 91-95 & d12+1\\
+6 & – & 96-100 & d12+2\\
+7 & – & 101-200 & d12+3\\
+8 & – & 201-300 & d12+4\\
+\end{eltableau}}
+{\scriptsize D\&D 5e : la valeur de la caractéristique est égale au modificateur, sauf qu'un modificateur de 0 donne 1 et un modificateur négatif donne 0 (voir ci-dessus pour les PNJ). Pour convertir des PJ, donnez-leur un total de PX = 13 + (3 × niveau D\&D).\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\subsection{Attaque}
+{\scriptsize Jet d'attaque (JA) = AGI + bonus de Combat rapproché, de Combat à distance ou de Combattant féroce.\par
+\begin{eltableau}{cLLc}
+\eltete \tete{JA} & \tete{D\&D 5e\textsuperscript{4}} & \tete{AdC 7e} & \tete{Combat/Tir}\\
++1 & +1 à +3 & 01-30 & d4\\
++2 & +4 à +6 & 31-55 & d6\\
++3 & +7 à +9 & 56-70 & d8\\
++4 & +10 à +12 & 71-80 & d10\\
++5 & +13 à +15 & 81-90 & d12\\
++6 & +16 à +18 & 91-95 & d12+1\\
+\end{eltableau}}
+\subsection{Notes}
+{\scriptsize
+\begin{enumerate}
+\item Si le résultat est fractionnaire, arrondir à l'inférieur.
+\item Si le modificateur est de 0, la caractéristique vaut 1 ; s'il est négatif, elle vaut 0.
+\item Pour convertir des monstres B/X, utilisez PV $\approx$ Points de vie et calculez la FOR correspondante. Par exemple, une créature à 32 PV a FOR 6 (30 Points de vie).
+\item Pour les monstres B/X, utilisez les Dés de vie (DV) à la place du bonus d'attaque.
+\item Depuis B/X : DOM = dommages moyens B/X - 4.
+\end{enumerate}}
+\end{minipage}
+
+%======================================================================== NOTE DU TRADUCTEUR
+\elpage{elbleu}{Note du traducteur}{}
+\label{p:note}
+\begin{multicols}{2}
+Cette traduction non officielle et gratuite d'\textit{\ELEMENT{} – Free Edition} (v1.3, Gildor Games) est diffusée sous licence \href{https://creativecommons.org/licenses/by/4.0/deed.fr}{Creative Commons Attribution 4.0}, comme l'original. Seul le texte est traduit ; les illustrations restent la propriété de leurs auteurs. Gildor Games a été informé de cette traduction.
+
+\mot{Unités.} Les distances sont données en mètres (1 yard $\approx$ 1 m), les masses en kilogrammes et les grandes distances en kilomètres, avec des arrondis volontairement simples. Les valeurs ne sont donc pas des conversions exactes, mais elles restent compatibles à l'échelle du jeu : vous pouvez utiliser les suppléments et scénarios en anglais sans conversion fastidieuse.
+
+\mot{Magie.} La feuille de personnage parle de mage. Adaptez librement ces termes à votre univers : sorcier, prêtre, psionique, etc.
+
+\mot{Lexique.} Pour jouer avec des documents en anglais :
+\columnbreak
+
+{\footnotesize
+\begin{eltableau}{LLc}
+\eltete \tete{Anglais} & \tete{Français} & \tete{Abrév.}\\
+Attribute & Caractéristique & \\
+Agility & Agilité & AGI\\
+Toughness & Force & FOR\\
+Awareness & Esprit & ESP\\
+Will & Volonté & VOL\\
+Move & Mouvement & MOV\\
+Health & Points de vie & PV\\
+Initiative & Initiative & INI\\
+Spirit & Pouvoir & POU\\
+Profile (Ancestry, Background, Career, Drive, Experience) & Profil (Ascendance, Bagage, Carrière, Dessein, Expérience) & \\
+Push / to push a roll & Effort / forcer le jet & \\
+Break & Joker (le dé explose) & \\
+Draw & Égalité & \\
+Training & Spécialité & \\
+Melee Combat / Ranged Combat & Combat rapproché (mêlée) / Combat à distance & \\
+Arcane Apprentice / Arcane Master & Apprenti mage / Maître mage & \\
+Difficulty (Tricky / Difficult / Formidable) & Difficulté (Délicat / Difficile / Redoutable) & DIF\\
+Potency & Virulence & VIR\\
+Damage & Dommages & DOM\\
+Armor & Armure & ARM\\
+Area of Effect & Zone d'effet & ZE\\
+(Slightly / Severely) Impaired & (Légèrement / Gravement) diminué & \\
+Creature Features & Attributs de créature & \\
+Minions & Sbires & \\
+GM / PC / NPC / XP & MJ / PJ / PNJ / PX & \\
+\end{eltableau}}
+\end{multicols}
+
+%======================================================================== QUATRIÈME DE COUVERTURE
+\clearpage
+\thispagestyle{vide}
+\elpleinepage{dos}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[text width=5.6in,align=center,text=white,font=\large] at ($(current page.south)+(0,2.3in)$) {%
+    {\eltitlefont\fontsize{26}{30}\selectfont PRÊTS À ALLER PLUS LOIN ?}\par\medskip
+    Quand vous en voudrez davantage, \textit{\ELEMENT{} – Living Edition} ajoute des règles optionnelles pour adapter \ELEMENT{} à des genres précis : fantasy, horreur, science-fiction, super-héros, et bientôt d'autres. Toutes les options sont entièrement compatibles : piochez et combinez pour bâtir vos règles idéales, ou restez minimaliste avec le seul système de base. \ELEMENT{} vous laisse aux commandes et vous permet de bidouiller le système autant que vous le voulez. Retrouvez \textit{\ELEMENT{} – Living Edition} et bien plus encore sur www.gildorgames.com.};
+\end{tikzpicture}
+\null
+\end{document}
